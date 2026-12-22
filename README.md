@@ -1,9 +1,62 @@
 # CySaSim
 
-A browser-based SIEM trainer for people learning SOC analyst work (tier 1 and 2). Investigate an alert, assess it, and contain it in a fully simulated environment. No virtual machines, accounts, API keys or third-party packages.
+A browser-based SIEM trainer for people learning SOC analyst work (tier 1 and 2). Investigate an alert, decide what happened, and contain it in a fully simulated environment. No virtual machines, accounts, API keys or paid tools.
 
-- **Study mode**: a step-by-step walkthrough for beginners.
-- **Test mode**: no walkthrough, up to three hints that cost points, scored out of 100.
+## Set it up
+
+You need a web browser and [Python 3](https://www.python.org/downloads/).
+
+**1. Get the files.** Either clone the repository:
+
+```bash
+git clone https://github.com/debugmaster0/CySaSim.git
+```
+
+or select **Code**, then **Download ZIP** on GitHub, and unzip it.
+
+**2. Open a terminal in the project folder.** If you cloned it, run `cd CySaSim`. A downloaded ZIP unpacks to a folder named `CySaSim-main`.
+
+**3. Start it.** On macOS or Linux:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+On Windows:
+
+```bash
+py -m http.server 8000 --bind 127.0.0.1
+```
+
+**4. Open http://127.0.0.1:8000** in your browser. Press Ctrl+C in the terminal when you want to stop.
+
+Opening `index.html` by double-clicking it will not work, because browsers block its scripts when loaded that way. If port 8000 is already in use, replace `8000` with another number, such as `8080`, in both the command and the address.
+
+## How to use it
+
+**New to SOC work? Start with Study mode.** Pick a scenario, such as password guessing, and select **Study**. A step box above each tab tells you what to do, why it matters, and which query or command to use.
+
+A typical case goes like this:
+
+1. **Incident:** read the alert.
+2. **Log Search** and **Terminal:** investigate.
+3. **Report:** record your evidence and judgment.
+4. **Hosts**, **Accounts**, **Network** and **Email:** contain the threat, if there is one.
+5. **Report:** submit and see your score.
+
+While investigating, click an underlined value or highlight text on any tab to send it to the report. Verdict, severity, technique and other choices are yours to make.
+
+**When you are ready, try Test mode.** It picks a scenario at random and names it only after you submit.
+
+| Feature | What it does |
+|---|---|
+| Hints | Up to three in a test, each costing points |
+| Hard mode | Far more ordinary activity in the logs, and no hints |
+| Example report | A finished report and written summary from a sample case |
+| Your progress | Shows which skills and scenarios are going well and which need work |
+| Case code | A code such as `abc12-k` that replays the same case |
+
+Your progress is saved in your browser. Clearing the browser's site data erases it.
 
 ## Screenshots
 
@@ -22,16 +75,6 @@ A browser-based SIEM trainer for people learning SOC analyst work (tier 1 and 2)
 **Log search results**
 
 <img src="screenshots/Screenshot%202026-12-22%20at%204.23.38%E2%80%AFPM.png" alt="Log search results" width="600">
-
-## Run it
-
-```bash
-npm start
-```
-
-Then open http://127.0.0.1:8000. Python 3 serves the files; `python3 -m http.server 8000 --bind 127.0.0.1` does the same without npm. Opening `index.html` directly from disk will not work, because browsers block module scripts there.
-
-To publish it free with GitHub Pages: repository Settings, Pages, deploy from your main branch, root folder.
 
 ## Scenarios
 
@@ -64,46 +107,11 @@ Six harmless look-alikes are mixed in, where the right answer is to take no acti
 | Genuine email reported | Phishing |
 | Launch day traffic | Denial of service |
 
-While investigating, click an underlined value or highlight text on any tab to send it to the case report. Judgment fields such as verdict, severity and technique are always chosen by hand.
+Server scenarios come in Windows (PowerShell) and Linux (bash) versions.
 
-Study mode lets you pick a scenario. Test mode picks one at random and names it only after you submit. Each case has a code such as `abc12-k` that replays it. Server scenarios come in Windows (PowerShell) and Linux (bash) versions.
+## Good to know
 
-## Modes and tools
-
-- **Hard mode** (test): the same cases with far more ordinary activity and no hints.
-- **Example report** (home page): a finished report and written summary from a sample case.
-- **Written summary:** not scored; after submitting, compare it with a model summary for your case.
-- **Your progress:** skills and scenarios that are going well or need work, based on first attempts at test cases. Saved in your browser.
-
-## Adding a scenario
-
-1. Copy a file in `src/scenarios/`, for example `password-guessing.js`.
-2. In `build(w)`, add the attack's logs and state using the helpers in `world.js`, then list the report questions, investigation steps, containment actions (from `kit.js`) and three hints.
-3. Add it to the end of the list in `src/scenarios/index.js`.
-4. Run `npm test`. It checks that the walkthrough can be completed and scores 100.
-
-## Layout
-
-| Path | Purpose |
-|---|---|
-| `src/scenarios/` | One file per scenario, plus the shared company and building blocks |
-| `src/case.js` | Turns a scenario and seed into a playable case |
-| `src/actions.js` | Every change to the environment |
-| `src/kql.js` | A beginner subset of KQL |
-| `src/shell.js` | Simulated PowerShell and bash |
-| `src/study.js` | Walkthrough progress |
-| `src/scoring.js` | Scoring |
-| `src/main.js` | Interface |
-
-## Tests
-
-```bash
-npm test
-```
-
-Needs Node 20 or later.
-
-This is a teaching simulation. Commands and query behavior are simplified and will not match real tools in every detail. Nothing typed into it runs on your computer.
+This is a teaching simulation. Commands and query behavior are simplified and will not match real tools in every detail. All names, hosts and addresses are made up, and nothing typed into it runs on your computer.
 
 ## License
 
