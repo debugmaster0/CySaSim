@@ -5,6 +5,24 @@ A browser-based SIEM trainer for people learning SOC analyst work (tier 1 and 2)
 - **Study mode**: a step-by-step walkthrough for beginners.
 - **Test mode**: no walkthrough, up to three hints that cost points, scored out of 100.
 
+## Screenshots
+
+**Home screen**
+
+<img src="screenshots/Screenshot%202026-12-22%20at%204.22.40%E2%80%AFPM.png" alt="Home screen" width="600">
+
+**Study mode walkthrough**
+
+<img src="screenshots/Screenshot%202026-12-22%20at%204.23.08%E2%80%AFPM.png" alt="Study mode walkthrough" width="600">
+
+**Case report**
+
+<img src="screenshots/Screenshot%202026-12-22%20at%204.23.23%E2%80%AFPM.png" alt="Case report" width="600">
+
+**Log search results**
+
+<img src="screenshots/Screenshot%202026-12-22%20at%204.23.38%E2%80%AFPM.png" alt="Log search results" width="600">
+
 ## Run it
 
 ```bash
