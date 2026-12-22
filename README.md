@@ -2,6 +2,9 @@
 
 A browser-based SIEM trainer for people learning SOC analyst work (tier 1 and 2). Investigate an alert, decide what happened, and contain it in a fully simulated environment. No virtual machines, accounts, API keys or paid tools.
 
+#Live Demo
+Launch CySaSim at https://debugmaster0.github.io/CySaSim/
+
 ## Set it up
 
 You need a web browser and [Python 3](https://www.python.org/downloads/).
